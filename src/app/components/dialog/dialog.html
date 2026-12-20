@@ -1,0 +1,35 @@
+<dialog #dialogElement class="m-auto max-h-[90vh] w-10/12 max-w-lg rounded-2xl bg-zinc-900 p-6">
+      <div class="flex flex-col">
+            <span class="flex items-center text-2xl justify-center mb-5 font-medium text-green-600">Cadastro de
+                  armazenamento</span>
+            <form [formGroup]="dialogForm" class="flex flex-col text-white font-medium">
+                  <div class="flex flex-col p-2">
+                        <label for="secretaria">Secretária</label>
+                        <input class="border-1 border-zinc-600 bg-zinc-800 p-2 rounded-md" id="secretaria" type="text"
+                              formControlName="secretaria" />
+                  </div>
+
+                  <div class="flex flex-col p-2">
+                        <label for="setor">Setor</label>
+                        <input class="border-1 border-zinc-600 bg-zinc-800 p-2 rounded-md" id="setor" type="text"
+                              formControlName="setor" />
+                  </div>
+
+                  <div class="flex flex-col p-2">
+                        <label for="email">Email</label>
+                        <input class="border-1 border-zinc-600 bg-zinc-800 p-2 rounded-md" id="email" type="email"
+                              formControlName="email" />
+                  </div>
+
+                  <div class="flex flex-col p-2">
+                        <label for="password">Senha</label>
+                        <input class="border-1 border-zinc-600 bg-zinc-800 p-2 rounded-md" id="password" type="password"
+                              formControlName="password" />
+                  </div>
+            </form>
+            <div class="flex justify-end gap-2 mt-3">
+                  <app-button-create label="Adicionar" class="flex-1" type="button" (clicked)="saveForm()" />
+                  <app-button-create label="Fechar" type="button" (clicked)="close()" />
+            </div>
+      </div>
+</dialog>
