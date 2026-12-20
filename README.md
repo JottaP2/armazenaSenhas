@@ -1,59 +1,89 @@
-# ArmazenaSenhas
+# Armazena Senhas
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Protótipo de uma aplicação Angular para cadastrar e visualizar credenciais. O projeto está em desenvolvimento e, por enquanto, mantém os dados somente na memória da aplicação.
 
-## Development server
+## Funcionalidades atuais
 
-To start a local development server, run:
+- Cabeçalho com botão para abrir o diálogo de cadastro.
+- Diálogo nativo do navegador (`<dialog>`) para cadastrar uma credencial.
+- Formulário reativo com os campos secretaria, setor, e-mail e senha.
+- Validação de campos obrigatórios e do formato do e-mail.
+- Lista de credenciais na tela; a senha não é exibida nos cartões.
+- Fechamento do diálogo pelo botão **Fechar** ou pela tecla `Esc`.
 
-```bash
-ng serve
+Quando o formulário é válido, a credencial é enviada ao componente principal, adicionada à lista em memória e o diálogo é fechado. A lista é perdida ao atualizar ou fechar a página: ainda não há banco de dados, API ou armazenamento persistente.
+
+## Como o código está organizado
+
+```text
+src/app/
+├── app.ts                         # Mantém a lista de credenciais em uma signal
+├── app.html                       # Renderiza a lista e conecta os componentes
+└── components/
+    ├── button-create/             # Botão reutilizável e evento de clique
+    ├── header/                    # Cabeçalho e evento para abrir o diálogo
+    └── dialog/                    # Formulário, validação e eventos de salvar/fechar
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Fluxo de abertura:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+Clique no botão → evento do ButtonCreate → Header → App → Dialog.open()
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Fluxo de cadastro:
 
-```bash
-ng generate --help
+```text
+Formulário válido → evento "saved" → lista do App → cartão renderizado na tela
 ```
 
-## Building
+## Tecnologias
 
-To build the project run:
+- Angular 22 e TypeScript
+- Reactive Forms (`ReactiveFormsModule`)
+- Signals para manter a lista em memória
+- Tailwind CSS para estilos
+- Vitest para testes
 
-```bash
-ng build
-```
+## Executar localmente
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Requisitos: Node.js e npm instalados.
 
 ```bash
-ng test
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+Abra `http://localhost:4200/`. O servidor de desenvolvimento atualiza a aplicação quando os arquivos são alterados.
 
-For end-to-end (e2e) testing, run:
+## Comandos disponíveis
 
-```bash
-ng e2e
-```
+| Comando | Uso |
+|---|---|
+| `npm start` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Compila a aplicação para produção |
+| `npm test` | Executa os testes |
+| `npm run watch` | Recompila continuamente em modo de desenvolvimento |
+| `npx ng generate component components/nome` | Gera um novo componente |
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Próximas implementações
 
-## Additional Resources
+Sugestão de ordem para evoluir o protótipo:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. **Mensagens de validação:** exibir junto aos campos quando são obrigatórios ou quando o e-mail é inválido.
+2. **Experiência do diálogo:** melhorar o foco do teclado, incluir mensagens acessíveis e testar o layout em telas pequenas.
+3. **Ações sobre credenciais:** editar, excluir, pesquisar e filtrar registros.
+4. **Persistência:** definir uma API e um banco de dados para que os dados sobrevivam ao recarregamento.
+5. **Autenticação e proteção de dados:** planejar o gerenciamento de chaves e a criptografia antes de armazenar credenciais reais.
+6. **Testes:** cobrir validação do formulário, abertura/fechamento do diálogo e inclusão de itens na lista.
+
+## Segurança e limitações
+
+Este protótipo **não deve ser usado para guardar senhas reais**. Embora a senha não apareça no cartão, ela ainda existe em memória no estado da aplicação. Os dados não são criptografados nem persistidos. Não registre senhas no console e não as armazene em texto puro no `localStorage`.
+
+## Documentação
+
+- [Angular](https://angular.dev/)
+- [Angular Reactive Forms](https://angular.dev/guide/forms/reactive-forms)
+- [Angular Signals](https://angular.dev/guide/signals)
+- [Angular CLI](https://angular.dev/tools/cli)
