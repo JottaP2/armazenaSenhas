@@ -5,8 +5,15 @@
             <form [formGroup]="dialogForm" class="flex flex-col text-white font-medium">
                   <div class="flex flex-col p-2">
                         <label for="secretaria">Secretária</label>
-                        <input class="border-1 border-zinc-600 bg-zinc-800 p-2 rounded-md" id="secretaria" type="text"
-                              formControlName="secretaria" />
+                        <input id="inputsec" class="border-1 border-zinc-600 bg-zinc-800 p-2 rounded-md" id="secretaria"
+                              type="text" formControlName="secretaria"
+                              [class.border-red-500]="dialogForm.get('secretaria')?.touched && dialogForm.get('secretaria')?.invalid"
+                              [class.border-zinc-600]="!(dialogForm.get('secretaria')?.touched && dialogForm.get('secretaria')?.invalid)" />
+
+                        @if(dialogForm.get('secretaria')?.touched &&
+                        dialogForm.get('secretaria')?.hasError('required')){
+                        <small class="mt-1 text-sm text-red-400">O Nome da Secretária é obrigatório!</small>
+                        }
                   </div>
 
                   <div class="flex flex-col p-2">
@@ -18,7 +25,17 @@
                   <div class="flex flex-col p-2">
                         <label for="email">Email</label>
                         <input class="border-1 border-zinc-600 bg-zinc-800 p-2 rounded-md" id="email" type="email"
-                              formControlName="email" />
+                              formControlName="email"
+                              [class.border-red-500]="dialogForm.get('email')?.touched && dialogForm.get('email')?.invalid"
+                              [class.border-zinc-600]="!(dialogForm.get('email')?.touched && dialogForm.get('email')?.invalid)" />
+
+                        @if (dialogForm.get('email')?.touched && dialogForm.get('email')?.hasError('required')){
+                        <small class="mt-1 text-sm text-red-400">O email é obrigatório.</small>
+                        }
+
+                        @if (dialogForm.get('email')?.touched && dialogForm.get('email')?.hasError('email')) {
+                        <small class="mt-1 text-sm text-red-400">Digite um email válido.</small>
+                        }
                   </div>
 
                   <div class="flex flex-col p-2">

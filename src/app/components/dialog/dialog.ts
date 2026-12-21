@@ -29,7 +29,10 @@ export class Dialog implements OnInit {
 
   saveForm(): void {
     this.dialogForm.markAllAsTouched();
-    if (this.dialogForm.invalid) return;
+    if (this.dialogForm.invalid) {
+      return
+    }
+
 
     this.saved.emit(this.dialogForm.getRawValue());
     this.dialogForm.reset();
