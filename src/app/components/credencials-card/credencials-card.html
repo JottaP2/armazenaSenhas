@@ -1,1 +1,25 @@
-<p>credencials-card works!</p>
+<article class="rounded-lg bg-zinc-900 p-4 text-white">
+    <h2 class="text-2xl font-medium text-green-600">{{ credential().secretaria }}</h2>
+    <div class="flex flex-col justify-center">
+        <div class="flex gap-2"> <span class="font-medium text-xg ">Setor: </span>
+            <p>{{ credential().setor }}</p>
+        </div>
+        <div class="flex gap-2"> <span class="font-medium text-xg ">Email: </span>
+            <p>{{ credential().email }}</p>
+        </div>
+        <div class="flex gap-2"><span class="font-medium text-xg ">Password: </span>
+            <p>
+              Senha:
+              {{ passwordVisible() ? credential().password : '••••••••' }}
+
+              <button
+                type="button"
+                (click)="passwordVisible.update(visible => !visible)"
+                [attr.aria-label]="passwordVisible() ? 'Ocultar senha' : 'Mostrar senha'"
+              >
+                {{ passwordVisible() ? 'Ocultar' : 'Mostrar' }}
+              </button>
+            </p>
+        </div>
+    </div>
+</article>

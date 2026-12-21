@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
+import type { CredentialData } from '../dialog/dialog';
+import { ButtonCreate } from '../button-create/button-create';
 
 @Component({
-  imports: [],
+  imports:[ButtonCreate],
   selector: 'app-credencials-card',
-  styleUrl: './credencials-card.css',
   templateUrl: './credencials-card.html',
+  styleUrl: './credencials-card.css',
 })
-export class CredencialsCard {}
+export class CredencialsCard {
+  readonly credential = input.required<CredentialData>();
+  readonly passwordVisible = signal(false);
+
+}

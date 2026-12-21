@@ -4,14 +4,9 @@
     <router-outlet />
     <section class="grid gap-4 p-6">
       @for (credential of credentials(); track $index) {
-        <article class="rounded-lg bg-zinc-900 p-4 text-white">
-          <h2 class="text-lg font-medium text-green-600">{{ credential.secretaria }}</h2>
-          <p>{{ credential.setor }}</p>
-          <p>{{ credential.email }}</p>
-          <p>Senha cadastrada (oculta)</p>
-        </article>
+      <app-credencials-card [credential]="credential" />
       } @empty {
-        <p class="text-zinc-300">Nenhuma credencial cadastrada.</p>
+      <p class="text-zinc-300">Nenhuma credencial cadastrada.</p>
       }
     </section>
     <app-dialog #dialog (saved)="addCredential($event)" />
